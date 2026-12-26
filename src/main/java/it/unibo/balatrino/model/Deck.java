@@ -1,7 +1,9 @@
 package it.unibo.balatrino.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class Deck {
 
@@ -14,5 +16,9 @@ public class Deck {
                 deck.add(card);
             }
         }
+    }
+
+    public void shuffle(final int seed) {
+        Collections.shuffle(deck, new Random(seed));
     }
 }
