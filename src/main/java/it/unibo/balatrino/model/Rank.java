@@ -1,5 +1,9 @@
 package it.unibo.balatrino.model;
 
+/**
+ * Enum that represent all the rank
+ * possible for a card and their chips value.
+ */
 public enum Rank {
     ACE("A", 11),
     TWO("2", 2),
@@ -18,15 +22,25 @@ public enum Rank {
     private final String rank;
     private final int chip;
 
-    private Rank(final String rank, final int chip) {
+    Rank(final String rank, final int chip) {
         this.rank = rank;
         this.chip = chip;
     }
 
+    /**
+     * Method to get the rank of the card.
+     * 
+     * @return the rank of the card as a String
+     */
     public String getRank() {
         return this.rank;
     }
 
+    /**
+     * Method to get the chip value of a card.
+     * 
+     * @return the chip value of a card as int
+     */
     public int getChip() {
         return this.chip;
     }
