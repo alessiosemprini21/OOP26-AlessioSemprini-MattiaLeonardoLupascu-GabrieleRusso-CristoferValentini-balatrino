@@ -34,12 +34,12 @@ public class Deck {
     public void shuffle(final int seed) {
         Collections.shuffle(cardsList, new Random(seed));
     }
-    
+
     /**
      * Method to draw a card from the deck.
      * 
      * @return Optional empty if the deck is empty
-     * or a card if the deck is not empty
+     *     or a card if the deck is not empty
      */
     public Optional<Card> draw() {
         if (cardsList.isEmpty()) {

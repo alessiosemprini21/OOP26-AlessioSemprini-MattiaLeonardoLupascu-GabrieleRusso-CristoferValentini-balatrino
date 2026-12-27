@@ -12,27 +12,28 @@ import java.util.List;
 /**
  * Simple test for {@link it.unibo.balatrino.model.Deck}.
  */
-public class DeckTest {
-    
-    private Deck deck;
+
+final class DeckTest {
+
+    private static final int DECK_SIZE = 52;
 
     @Test
     void testDraw() {
-        deck = new Deck();
+        final Deck deck = new Deck();
         final List<Card> cardsDrawed = new ArrayList<>();
-        for (int i = 0; i < 52; i++) {
+        for (int i = 0; i < DECK_SIZE; i++) {
             cardsDrawed.add(deck.draw().orElseThrow());
         }
         assertTrue(deck.draw().isEmpty());
-        assertEquals(cardsDrawed.size(), 52);
+        assertEquals(DECK_SIZE, cardsDrawed.size());
         assertEquals(new HashSet<Card>(cardsDrawed).size(), cardsDrawed.size());
     }
 
     private List<Card> shuffleBySeed(final int seed) {
-        deck = new Deck();
+        final Deck deck = new Deck();
         deck.shuffle(seed);
         final List<Card> cardsDrawed = new ArrayList<>();
-        for (int i = 0; i < 52; i++) {
+        for (int i = 0; i < DECK_SIZE; i++) {
             cardsDrawed.add(deck.draw().orElseThrow());
         }
         return cardsDrawed;
