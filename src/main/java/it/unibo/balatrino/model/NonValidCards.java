@@ -6,7 +6,9 @@ package it.unibo.balatrino.model;
  * discarding 0 cards or play 6 cards at once.
  * 
  */
-public class NonValidCards extends Exception{
+public class NonValidCards extends Exception {
+
+    private static final long serialVersionUID = 1L;
 
     /**
      * Costructor to throw the exception with 
