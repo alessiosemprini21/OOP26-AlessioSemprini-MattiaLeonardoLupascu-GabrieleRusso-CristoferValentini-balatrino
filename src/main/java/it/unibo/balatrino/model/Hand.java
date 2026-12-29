@@ -14,6 +14,7 @@ public class Hand {
 
     private static final int HAND_SIZE = 8;
     private static final int MAX_DISCARD = 3;
+    private static final int MAX_PLAY = 5;
     private final List<Card> cards = new ArrayList<>();
     private final Deck deck;
 
@@ -90,5 +91,45 @@ public class Hand {
             cards.remove(card);
         }
         refillHand();
+    }
+
+    /**
+     * Method to play the selected cards
+     * from the hand.
+     * 
+     * @param cardsPlayed is the list of
+     *     the selected cards to play
+     * @return a list of all the cards played
+     *     to get the score of them
+     * @throws NonValidCards when the list of 
+     *     cards to play is null, when is empty
+     *     when you try to play too much cards,
+     *     when you try to play the same card
+     *     more than once or if the card you are
+     *     trying to play is not in the hand
+     */
+    public List<Card> play(final List<Card> cardsPlayed) throws NonValidCards {
+        if (cardsPlayed == null) {
+            throw new NonValidCards("The list of cards is null");
+        }
+        if (cardsPlayed.isEmpty()) {
+            throw new NonValidCards("Trying to play 0 cards");
+        }
+        if (cardsPlayed.size() > MAX_PLAY) {
+            throw new NonValidCards("Trying to play too many cards");
+        }
+        if (new HashSet<Card>(cardsPlayed).size() != cardsPlayed.size()) {
+            throw new NonValidCards("Selected the same card more than once");
+        }
+        for (final Card card : cardsPlayed) {
+            if (!cards.contains(card)) {
+                throw new NonValidCards("The cards to play are not in the hand");
+            }
+        }
+        for (final Card card : cardsPlayed) {
+            cards.remove(card);
+        }
+        refillHand();
+        return List.copyOf(cardsPlayed);
     }
 }
