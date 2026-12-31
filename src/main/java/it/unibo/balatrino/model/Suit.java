@@ -5,10 +5,10 @@ package it.unibo.balatrino.model;
  * suit for a card.
  */
 public enum Suit {
-    CLUBS("Clubs"), //fiori
-    DIAMONDS("Diamonds"), //Quadri
-    HEARTS("Hearts"), //cuori
-    SPADES("Spades"); //picche
+    CLUBS("Clubs"),
+    DIAMONDS("Diamonds"),
+    HEARTS("Hearts"),
+    SPADES("Spades");
 
     private final String suit;
 

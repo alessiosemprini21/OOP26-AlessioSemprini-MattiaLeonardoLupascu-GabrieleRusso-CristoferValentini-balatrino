@@ -12,9 +12,9 @@ import java.util.Optional;
  */
 public class Hand {
 
-    private static final int HAND_SIZE = 8;
-    private static final int MAX_DISCARD = 3;
-    private static final int MAX_PLAY = 5;
+    public static final int HAND_SIZE = 8;
+    public static final int MAX_DISCARD = 3;
+    public static final int MAX_PLAY = 5;
     private final List<Card> cards = new ArrayList<>();
     private final Deck deck;
 
