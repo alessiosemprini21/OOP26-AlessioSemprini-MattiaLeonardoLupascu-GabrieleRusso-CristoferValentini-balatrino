@@ -1,8 +1,6 @@
 package it.unibo.balatrino.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,5 +50,41 @@ final class EvaluationTest {
         assertEquals(HandType.HIGH_CARD, result.handType());
         assertEquals(1, result.cards().size());
         assertEquals(new Card(Rank.ACE, Suit.SPADES), result.cards().getFirst());
+    }
+
+    @Test
+    void testOnePair() {
+        final List<Card> cards = new ArrayList<>();
+        cards.add(new Card(Rank.THREE, Suit.DIAMONDS));
+        cards.add(new Card(Rank.THREE, Suit.CLUBS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.PAIR, result.handType());
+        assertEquals(cards, result.cards());
+    }
+
+    @Test
+    void testOnePairWithMoreCards() {
+        final List<Card> cards = new ArrayList<>();
+        cards.add(new Card(Rank.TWO, Suit.CLUBS));
+        cards.add(new Card(Rank.TWO, Suit.HEARTS));
+        cards.add(new Card(Rank.ACE, Suit.SPADES));
+        cards.add(new Card(Rank.EIGHT, Suit.SPADES));
+        cards.add(new Card(Rank.JACK, Suit.DIAMONDS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.PAIR, result.handType());
+        assertEquals(2, result.cards().size());
+        assertEquals(List.of(new Card(Rank.TWO, Suit.CLUBS), new Card(Rank.TWO, Suit.HEARTS)), result.cards());
+    }
+
+    @Test
+    void testPairWithThreeCards() {
+        final List<Card> cards = new ArrayList<>();
+        cards.add(new Card(Rank.TWO, Suit.CLUBS));
+        cards.add(new Card(Rank.TWO, Suit.HEARTS));
+        cards.add(new Card(Rank.ACE, Suit.SPADES));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.PAIR, result.handType());
+        assertEquals(2, result.cards().size());
+        assertEquals(List.of(new Card(Rank.TWO, Suit.CLUBS), new Card(Rank.TWO, Suit.HEARTS)), result.cards());
     }
 }
