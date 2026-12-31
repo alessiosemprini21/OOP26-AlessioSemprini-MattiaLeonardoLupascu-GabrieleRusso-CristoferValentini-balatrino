@@ -11,6 +11,13 @@ import java.util.Optional;
  */
 final class EvaluationImpl implements Evaluation {
 
+    private static final int STRAIGHT_FLUSH_MIN = 5;
+    private static final int FOUR_OF_A_KIND_MIN = 4;
+    private static final int FULL_HOUSE_MIN = 5;
+    private static final int FLUSH_MIN = 5;
+    private static final int STRAIGHT_MIN = 5;
+    private static final int THREE_OF_A_KIND_MIN = 3;
+    private static final int TWO_PAIR_MIN = 4;
     private static final int PAIR_MIN = 2;
 
     /**
