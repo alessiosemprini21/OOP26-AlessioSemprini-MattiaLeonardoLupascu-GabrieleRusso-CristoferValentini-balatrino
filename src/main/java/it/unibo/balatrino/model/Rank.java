@@ -5,26 +5,28 @@ package it.unibo.balatrino.model;
  * possible for a card and their chips value.
  */
 public enum Rank {
-    ACE("A", 11),
-    TWO("2", 2),
-    THREE("3", 3),
-    FOUR("4", 4),
-    FIVE("5", 5),
-    SIX("6", 6),
-    SEVEN("7", 7),
-    EIGHT("8", 8),
-    NINE("9", 9),
-    TEN("10", 10),
-    JACK("J", 10),
-    QUEEN("Q", 10),
-    KING("K", 10);
+    ACE("A", 11, 13),
+    TWO("2", 2, 1),
+    THREE("3", 3, 2),
+    FOUR("4", 4, 3),
+    FIVE("5", 5, 4),
+    SIX("6", 6, 5),
+    SEVEN("7", 7, 6),
+    EIGHT("8", 8, 7),
+    NINE("9", 9, 8),
+    TEN("10", 10, 9),
+    JACK("J", 10, 10),
+    QUEEN("Q", 10, 11),
+    KING("K", 10, 12);
 
     private final String rank;
     private final int chip;
+    private final int strength;
 
-    Rank(final String rank, final int chip) {
+    Rank(final String rank, final int chip, final int strength) {
         this.rank = rank;
         this.chip = chip;
+        this.strength = strength;
     }
 
     /**
@@ -43,6 +45,17 @@ public enum Rank {
      */
     public int getChip() {
         return this.chip;
+    }
+
+    /**
+     * Method to get the strength card the rank of
+     * a card to compare it to others, from the smallest
+     * to the biggest.
+     * 
+     * @return the strength of this rank
+     */
+    public int getStrength() {
+        return this.strength;
     }
 
 }

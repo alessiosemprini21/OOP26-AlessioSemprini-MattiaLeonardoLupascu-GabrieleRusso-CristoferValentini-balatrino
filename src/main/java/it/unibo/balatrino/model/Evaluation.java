@@ -5,6 +5,7 @@ import java.util.List;
 /**
  * Contract to recognize the hand type played.
  */
+@FunctionalInterface
 public interface Evaluation {
     /**
      * Method to recognize the hand type played,

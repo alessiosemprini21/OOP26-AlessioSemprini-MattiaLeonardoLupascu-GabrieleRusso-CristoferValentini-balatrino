@@ -15,6 +15,14 @@ import java.util.Objects;
  */
 public record EvaluationResult(HandType handType, List<Card> cards) {
 
+    /**
+     * Constructor for the record EvaluationResult,
+     *  check that handType is not null and copy cards
+     * in an immutable list.
+     * 
+     * @param handType is the name of the hand type played
+     * @param cards are the significant cards played
+     */
     public EvaluationResult {
         Objects.requireNonNull(handType);
         cards = List.copyOf(cards);
