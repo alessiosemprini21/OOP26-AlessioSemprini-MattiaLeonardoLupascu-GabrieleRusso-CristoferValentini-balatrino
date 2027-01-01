@@ -11,6 +11,7 @@ import java.util.Optional;
  */
 final class EvaluationImpl implements Evaluation {
 
+    private static final int THREE_OF_A_KIND_MIN = 3;
     private static final int PAIR_MIN = 2;
 
     /**
@@ -27,6 +28,25 @@ final class EvaluationImpl implements Evaluation {
             countRanks.merge(card.getRank(), 1, (existing, newValue) -> existing + newValue);
         }
         return countRanks;
+    }
+
+    /**
+     * Method to count the cards played of 
+     * a given rank.
+     * 
+     * @param cardsPlayed is the list of cards played
+     * @param rank is the given rank
+     * @return a list with only the cards playeds of
+     *     the given rank
+     */
+    private List<Card> cardsOfRank(final List<Card> cardsPlayed, final Rank rank) {
+        final List<Card> cardsOfRank = new ArrayList<>();
+        for (final Card card : cardsPlayed) {
+            if (card.getRank() == rank) {
+                cardsOfRank.add(card);
+            }
+        }
+        return cardsOfRank;
     }
 
     /**
@@ -52,7 +72,7 @@ final class EvaluationImpl implements Evaluation {
      * is pair.
      * 
      * @param cardsPlayed are the cards played
-     * @param countRanks is a map that contains the Rank
+     * @param countRanks is a map that contains the Ranks
      *     and how many times it appears in the cards played
      * @return Optional empty if the hand played is not pair
      *     or a record EvaluationResult if the hand type is pair
@@ -63,13 +83,32 @@ final class EvaluationImpl implements Evaluation {
         }
         for (final var entry : countRanks.entrySet()) {
             if (entry.getValue() == PAIR_MIN) {
-                final List<Card> pairCards = new ArrayList<>();
-                for (final Card card : cardsPlayed) {
-                    if (card.getRank() == entry.getKey()) {
-                        pairCards.add(card);
-                    }
-                }
+                final List<Card> pairCards = cardsOfRank(cardsPlayed, entry.getKey());
                 return Optional.of(new EvaluationResult(HandType.PAIR, pairCards));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Method that cheks if the hand type played
+     * is three of a kind.
+     * 
+     * @param cardsPlayed are the cards played
+     * @param countRanks is a map that contains the Ranks
+     *     and how many times it appears in the cards played
+     * @return Optiona empty if the hand played is not three of
+     *     a kind or a record EvaluationResult if the hand type
+     *     is three of a kind
+     */
+    private Optional<EvaluationResult> threeOfAKind(final List<Card> cardsPlayed, final Map<Rank, Integer> countRanks) {
+        if (cardsPlayed.size() < THREE_OF_A_KIND_MIN) {
+            return Optional.empty();
+        }
+        for (final var entry : countRanks.entrySet()) {
+            if (entry.getValue() == THREE_OF_A_KIND_MIN) {
+                final List<Card> threeOfAKindCards = cardsOfRank(cardsPlayed, entry.getKey());
+                return Optional.of(new EvaluationResult(HandType.THREE_OF_A_KIND, threeOfAKindCards));
             }
         }
         return Optional.empty();
@@ -78,7 +117,11 @@ final class EvaluationImpl implements Evaluation {
     @Override
     public EvaluationResult evaluate(final List<Card> cardsPlayed) {
         final Map<Rank, Integer> countRanks = countRanks(cardsPlayed);
-        final Optional<EvaluationResult> result;
+        Optional<EvaluationResult> result;
+        result = threeOfAKind(cardsPlayed, countRanks);
+        if (result.isPresent()) {
+            return result.get();
+        }
         result = pair(cardsPlayed, countRanks);
         if (result.isPresent()) {
             return result.get();
