@@ -87,4 +87,32 @@ final class EvaluationTest {
         assertEquals(2, result.cards().size());
         assertEquals(List.of(new Card(Rank.TWO, Suit.CLUBS), new Card(Rank.TWO, Suit.HEARTS)), result.cards());
     }
+
+    @Test
+    void testThreeOfAKindWithThreeCards() {
+        final List<Card> cards = new ArrayList<>();
+        cards.add(new Card(Rank.TWO, Suit.CLUBS));
+        cards.add(new Card(Rank.TWO, Suit.HEARTS));
+        cards.add(new Card(Rank.TWO, Suit.SPADES));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.THREE_OF_A_KIND, result.handType());
+        assertEquals(3, result.cards().size());
+        assertEquals(List.of(new Card(Rank.TWO, Suit.CLUBS), new Card(Rank.TWO, Suit.HEARTS), 
+                        new Card(Rank.TWO, Suit.SPADES)), result.cards());
+    }
+
+    @Test
+    void testThreeOfAKindWithFullHand() {
+        final List<Card> cards = new ArrayList<>();
+        cards.add(new Card(Rank.FIVE, Suit.CLUBS));
+        cards.add(new Card(Rank.FIVE, Suit.HEARTS));
+        cards.add(new Card(Rank.FIVE, Suit.SPADES));
+        cards.add(new Card(Rank.ACE, Suit.SPADES));
+        cards.add(new Card(Rank.SEVEN, Suit.SPADES));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.THREE_OF_A_KIND, result.handType());
+        assertEquals(3, result.cards().size());
+        assertEquals(List.of(new Card(Rank.FIVE, Suit.CLUBS), new Card(Rank.FIVE, Suit.HEARTS), 
+                        new Card(Rank.FIVE, Suit.SPADES)), result.cards());
+    }
 }

@@ -11,6 +11,7 @@ import java.util.Optional;
  */
 final class EvaluationImpl implements Evaluation {
 
+    private static final int TWO_PAIR_MIN = 4;
     private static final int THREE_OF_A_KIND_MIN = 3;
     private static final int PAIR_MIN = 2;
 
@@ -91,13 +92,13 @@ final class EvaluationImpl implements Evaluation {
     }
 
     /**
-     * Method that cheks if the hand type played
+     * Method that checks if the hand type played
      * is three of a kind.
      * 
      * @param cardsPlayed are the cards played
      * @param countRanks is a map that contains the Ranks
      *     and how many times it appears in the cards played
-     * @return Optiona empty if the hand played is not three of
+     * @return Optional empty if the hand played is not three of
      *     a kind or a record EvaluationResult if the hand type
      *     is three of a kind
      */
@@ -114,11 +115,45 @@ final class EvaluationImpl implements Evaluation {
         return Optional.empty();
     }
 
+    /**
+     * Method that checks if the hand type played
+     * is two pair.
+     * 
+     * @param cardsPlayed are the cards played
+     * @param countRanks is a map that contains the Ranks
+     *     and how many times it appears in the cards played
+     * @return Optional empty if the hand played is not two pair
+     *     or a record EvaluationResult if the hand type
+     *     is two pair
+     */
+    private Optional<EvaluationResult> twoPair(final List<Card> cardsPlayed, final Map<Rank, Integer> countRanks) {
+        if (cardsPlayed.size() < TWO_PAIR_MIN) {
+            return Optional.empty();
+        }
+        final List<Rank> pairsRank = new ArrayList<>();
+        for (final var entry : countRanks.entrySet()) {
+            if (entry.getValue() == PAIR_MIN) {
+                pairsRank.add(entry.getKey());
+                if (pairsRank.size() == 2) {
+                    final List<Card> twoPairCards = new ArrayList<>();
+                    twoPairCards.addAll(cardsOfRank(cardsPlayed, pairsRank.get(0)));
+                    twoPairCards.addAll(cardsOfRank(cardsPlayed, pairsRank.get(1)));
+                    return Optional.of(new EvaluationResult(HandType.TWO_PAIR, twoPairCards));
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
     @Override
     public EvaluationResult evaluate(final List<Card> cardsPlayed) {
         final Map<Rank, Integer> countRanks = countRanks(cardsPlayed);
         Optional<EvaluationResult> result;
         result = threeOfAKind(cardsPlayed, countRanks);
+        if (result.isPresent()) {
+            return result.get();
+        }
+        result = twoPair(cardsPlayed, countRanks);
         if (result.isPresent()) {
             return result.get();
         }
