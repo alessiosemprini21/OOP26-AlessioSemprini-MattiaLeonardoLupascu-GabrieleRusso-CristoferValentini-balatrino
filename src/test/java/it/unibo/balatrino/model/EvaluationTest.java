@@ -145,4 +145,21 @@ final class EvaluationTest {
         assertEquals(Set.copyOf(List.of(new Card(Rank.FIVE, Suit.CLUBS), new Card(Rank.FIVE, Suit.HEARTS), 
                         new Card(Rank.ACE, Suit.SPADES), new Card(Rank.ACE, Suit.CLUBS))), Set.copyOf(result.cards()));
     }
+
+    @Test
+    void testFullHouse() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 5;
+        cards.add(new Card(Rank.FIVE, Suit.CLUBS));
+        cards.add(new Card(Rank.FIVE, Suit.HEARTS));
+        cards.add(new Card(Rank.ACE, Suit.SPADES));
+        cards.add(new Card(Rank.ACE, Suit.CLUBS));
+        cards.add(new Card(Rank.ACE, Suit.DIAMONDS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.FULL_HOUSE, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.FIVE, Suit.CLUBS), new Card(Rank.FIVE, Suit.HEARTS), 
+                        new Card(Rank.ACE, Suit.SPADES), new Card(Rank.ACE, Suit.CLUBS),
+                        new Card(Rank.ACE, Suit.DIAMONDS))), Set.copyOf(result.cards()));
+    }
 }
