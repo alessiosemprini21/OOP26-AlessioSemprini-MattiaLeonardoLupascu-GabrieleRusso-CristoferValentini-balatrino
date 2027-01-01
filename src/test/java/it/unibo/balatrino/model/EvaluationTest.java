@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
@@ -114,5 +115,34 @@ final class EvaluationTest {
         assertEquals(3, result.cards().size());
         assertEquals(List.of(new Card(Rank.FIVE, Suit.CLUBS), new Card(Rank.FIVE, Suit.HEARTS), 
                         new Card(Rank.FIVE, Suit.SPADES)), result.cards());
+    }
+
+    @Test
+    void testTwoPairWithFourCards() {
+        final List<Card> cards = new ArrayList<>();
+        cards.add(new Card(Rank.FIVE, Suit.CLUBS));
+        cards.add(new Card(Rank.FIVE, Suit.HEARTS));
+        cards.add(new Card(Rank.ACE, Suit.SPADES));
+        cards.add(new Card(Rank.ACE, Suit.CLUBS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.TWO_PAIR, result.handType());
+        assertEquals(4, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.FIVE, Suit.CLUBS), new Card(Rank.FIVE, Suit.HEARTS), 
+                        new Card(Rank.ACE, Suit.SPADES), new Card(Rank.ACE, Suit.CLUBS))), Set.copyOf(result.cards()));
+    }
+
+    @Test
+    void testTwoPairWithFullHand() {
+        final List<Card> cards = new ArrayList<>();
+        cards.add(new Card(Rank.FIVE, Suit.CLUBS));
+        cards.add(new Card(Rank.FIVE, Suit.HEARTS));
+        cards.add(new Card(Rank.ACE, Suit.SPADES));
+        cards.add(new Card(Rank.ACE, Suit.CLUBS));
+        cards.add(new Card(Rank.TWO, Suit.CLUBS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.TWO_PAIR, result.handType());
+        assertEquals(4, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.FIVE, Suit.CLUBS), new Card(Rank.FIVE, Suit.HEARTS), 
+                        new Card(Rank.ACE, Suit.SPADES), new Card(Rank.ACE, Suit.CLUBS))), Set.copyOf(result.cards()));
     }
 }
