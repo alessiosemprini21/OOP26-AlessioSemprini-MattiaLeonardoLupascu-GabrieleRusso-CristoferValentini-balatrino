@@ -196,4 +196,70 @@ final class EvaluationTest {
                         new Card(Rank.THREE, Suit.CLUBS), new Card(Rank.SEVEN, Suit.CLUBS),
                         new Card(Rank.ACE, Suit.CLUBS))), Set.copyOf(result.cards()));
     }
+
+    @Test
+    void testStraight() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 5;
+        cards.add(new Card(Rank.TWO, Suit.CLUBS));
+        cards.add(new Card(Rank.THREE, Suit.CLUBS));
+        cards.add(new Card(Rank.FOUR, Suit.CLUBS));
+        cards.add(new Card(Rank.FIVE, Suit.DIAMONDS));
+        cards.add(new Card(Rank.SIX, Suit.HEARTS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.STRAIGHT, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.TWO, Suit.CLUBS), new Card(Rank.THREE, Suit.CLUBS), 
+                        new Card(Rank.FOUR, Suit.CLUBS), new Card(Rank.FIVE, Suit.DIAMONDS),
+                        new Card(Rank.SIX, Suit.HEARTS))), Set.copyOf(result.cards()));
+    }
+
+    @Test
+    void testStraightLowAce() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 5;
+        cards.add(new Card(Rank.TWO, Suit.CLUBS));
+        cards.add(new Card(Rank.THREE, Suit.CLUBS));
+        cards.add(new Card(Rank.FOUR, Suit.CLUBS));
+        cards.add(new Card(Rank.FIVE, Suit.DIAMONDS));
+        cards.add(new Card(Rank.ACE, Suit.HEARTS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.STRAIGHT, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.TWO, Suit.CLUBS), new Card(Rank.THREE, Suit.CLUBS), 
+                        new Card(Rank.FOUR, Suit.CLUBS), new Card(Rank.FIVE, Suit.DIAMONDS),
+                        new Card(Rank.ACE, Suit.HEARTS))), Set.copyOf(result.cards()));
+    }
+
+    @Test
+    void testStraightHighAce() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 5;
+        cards.add(new Card(Rank.ACE, Suit.CLUBS));
+        cards.add(new Card(Rank.KING, Suit.CLUBS));
+        cards.add(new Card(Rank.QUEEN, Suit.CLUBS));
+        cards.add(new Card(Rank.JACK, Suit.DIAMONDS));
+        cards.add(new Card(Rank.TEN, Suit.HEARTS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.STRAIGHT, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.ACE, Suit.CLUBS), new Card(Rank.KING, Suit.CLUBS), 
+                        new Card(Rank.QUEEN, Suit.CLUBS), new Card(Rank.JACK, Suit.DIAMONDS),
+                        new Card(Rank.TEN, Suit.HEARTS))), Set.copyOf(result.cards()));
+    }
+
+    @Test
+    void testAlmostStraight() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 1;
+        cards.add(new Card(Rank.TWO, Suit.CLUBS));
+        cards.add(new Card(Rank.THREE, Suit.CLUBS));
+        cards.add(new Card(Rank.FOUR, Suit.CLUBS));
+        cards.add(new Card(Rank.FIVE, Suit.DIAMONDS));
+        cards.add(new Card(Rank.SEVEN, Suit.HEARTS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.HIGH_CARD, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(List.of(new Card(Rank.SEVEN, Suit.HEARTS)), result.cards());
+    }
 }

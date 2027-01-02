@@ -5,12 +5,16 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Implementation of functional interface Evaluation.
  */
 final class EvaluationImpl implements Evaluation {
 
+    private static final Set<Rank> ACE_LOW_STRAIGHT = Set.of(Rank.ACE, Rank.TWO,
+                                Rank.THREE, Rank.FOUR, Rank.FIVE);
+    private static final int STRAIGHT_MIN = 5;
     private static final int FLUSH_MIN = 5;
     private static final int FOUR_OF_A_KIND_MIN = 4;
     private static final int FULL_HOUSE_MIN = 5;
@@ -241,6 +245,40 @@ final class EvaluationImpl implements Evaluation {
         return Optional.empty();
     }
 
+    /**
+     * Method that checks if the hand type played
+     * is straight.
+     * 
+     * @param cardsPlayed are the cards played
+     * @param countRanks is a map that contains the Ranks
+     *     and how many times it appears in the cards played
+     * @return Optional empty if the hand played is not straight
+     *     or a record EvaluationResult if the hand type
+     *     is straight
+     */
+    private Optional<EvaluationResult> straight(final List<Card> cardsPlayed, final Map<Rank, Integer> countRanks) {
+        if (cardsPlayed.size() < STRAIGHT_MIN || countRanks.size() != STRAIGHT_MIN) {
+            return Optional.empty();
+        }
+        if (countRanks.keySet().equals(ACE_LOW_STRAIGHT)) {
+            return Optional.of(new EvaluationResult(HandType.STRAIGHT, cardsPlayed));
+        }
+        Card highCard = cardsPlayed.getFirst();
+        Card lowCard = cardsPlayed.getFirst();
+        for (final Card card : cardsPlayed) {
+            if (card.getRank().getStrength() > highCard.getRank().getStrength()) {
+                highCard = card;
+            }
+            if (card.getRank().getStrength() < lowCard.getRank().getStrength()) {
+                lowCard = card;
+            }
+        }
+        if (highCard.getRank().getStrength() - lowCard.getRank().getStrength() == 4) {
+            return Optional.of(new EvaluationResult(HandType.STRAIGHT, cardsPlayed));
+        }
+        return Optional.empty();
+    }
+
     @Override
     public EvaluationResult evaluate(final List<Card> cardsPlayed) {
         final Map<Rank, Integer> countRanks = countRanks(cardsPlayed);
@@ -254,6 +292,10 @@ final class EvaluationImpl implements Evaluation {
             return result.get();
         }
         result = flush(cardsPlayed);
+        if (result.isPresent()) {
+            return result.get();
+        }
+        result = straight(cardsPlayed, countRanks);
         if (result.isPresent()) {
             return result.get();
         }
