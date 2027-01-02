@@ -262,4 +262,55 @@ final class EvaluationTest {
         assertEquals(expectedSize, result.cards().size());
         assertEquals(List.of(new Card(Rank.SEVEN, Suit.HEARTS)), result.cards());
     }
+
+    @Test
+    void testStraightFlush() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 5;
+        cards.add(new Card(Rank.TWO, Suit.CLUBS));
+        cards.add(new Card(Rank.THREE, Suit.CLUBS));
+        cards.add(new Card(Rank.FOUR, Suit.CLUBS));
+        cards.add(new Card(Rank.FIVE, Suit.CLUBS));
+        cards.add(new Card(Rank.SIX, Suit.CLUBS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.STRAIGHT_FLUSH, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.TWO, Suit.CLUBS), new Card(Rank.THREE, Suit.CLUBS), 
+                        new Card(Rank.FOUR, Suit.CLUBS), new Card(Rank.FIVE, Suit.CLUBS),
+                        new Card(Rank.SIX, Suit.CLUBS))), Set.copyOf(result.cards()));
+    }
+
+    @Test
+    void testStraightFlushLowAce() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 5;
+        cards.add(new Card(Rank.TWO, Suit.CLUBS));
+        cards.add(new Card(Rank.THREE, Suit.CLUBS));
+        cards.add(new Card(Rank.FOUR, Suit.CLUBS));
+        cards.add(new Card(Rank.FIVE, Suit.CLUBS));
+        cards.add(new Card(Rank.ACE, Suit.CLUBS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.STRAIGHT_FLUSH, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.TWO, Suit.CLUBS), new Card(Rank.THREE, Suit.CLUBS), 
+                        new Card(Rank.FOUR, Suit.CLUBS), new Card(Rank.FIVE, Suit.CLUBS),
+                        new Card(Rank.ACE, Suit.CLUBS))), Set.copyOf(result.cards()));
+    }
+
+    @Test
+    void testStraighFlushtHighAce() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 5;
+        cards.add(new Card(Rank.ACE, Suit.CLUBS));
+        cards.add(new Card(Rank.KING, Suit.CLUBS));
+        cards.add(new Card(Rank.QUEEN, Suit.CLUBS));
+        cards.add(new Card(Rank.JACK, Suit.CLUBS));
+        cards.add(new Card(Rank.TEN, Suit.CLUBS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.STRAIGHT_FLUSH, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.ACE, Suit.CLUBS), new Card(Rank.KING, Suit.CLUBS), 
+                        new Card(Rank.QUEEN, Suit.CLUBS), new Card(Rank.JACK, Suit.CLUBS),
+                        new Card(Rank.TEN, Suit.CLUBS))), Set.copyOf(result.cards()));
+    }
 }

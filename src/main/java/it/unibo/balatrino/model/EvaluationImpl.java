@@ -279,10 +279,32 @@ final class EvaluationImpl implements Evaluation {
         return Optional.empty();
     }
 
+    /**
+     * Method that checks if the hand type played
+     * is straight flush.
+     * 
+     * @param cardsPlayed are the cards played
+     * @param countRanks is a map that contains the Ranks
+     *     and how many times it appears in the cards played
+     * @return Optional empty if the hand played is not straight flush
+     *     or a record EvaluationResult if the hand type
+     *     is straight flush
+     */
+    private Optional<EvaluationResult> straightFlush(final List<Card> cardsPlayed, final Map<Rank, Integer> countRanks) {
+        if (sameSuit(cardsPlayed) && straight(cardsPlayed, countRanks).isPresent()) {
+            return Optional.of(new EvaluationResult(HandType.STRAIGHT_FLUSH, cardsPlayed));
+        }
+        return Optional.empty();
+    }
+
     @Override
     public EvaluationResult evaluate(final List<Card> cardsPlayed) {
         final Map<Rank, Integer> countRanks = countRanks(cardsPlayed);
         Optional<EvaluationResult> result;
+        result = straightFlush(cardsPlayed, countRanks);
+        if (result.isPresent()) {
+            return result.get();
+        }
         result = fourOfAKind(cardsPlayed, countRanks);
         if (result.isPresent()) {
             return result.get();
