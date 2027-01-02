@@ -162,4 +162,21 @@ final class EvaluationTest {
                         new Card(Rank.ACE, Suit.SPADES), new Card(Rank.ACE, Suit.CLUBS),
                         new Card(Rank.ACE, Suit.DIAMONDS))), Set.copyOf(result.cards()));
     }
+
+    @Test
+    void testFourOfAKind() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 4;
+        cards.add(new Card(Rank.FIVE, Suit.CLUBS));
+        cards.add(new Card(Rank.ACE, Suit.HEARTS));
+        cards.add(new Card(Rank.ACE, Suit.SPADES));
+        cards.add(new Card(Rank.ACE, Suit.CLUBS));
+        cards.add(new Card(Rank.ACE, Suit.DIAMONDS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.FOUR_OF_A_KIND, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.ACE, Suit.HEARTS), 
+                        new Card(Rank.ACE, Suit.SPADES), new Card(Rank.ACE, Suit.CLUBS),
+                        new Card(Rank.ACE, Suit.DIAMONDS))), Set.copyOf(result.cards()));
+    }
 }

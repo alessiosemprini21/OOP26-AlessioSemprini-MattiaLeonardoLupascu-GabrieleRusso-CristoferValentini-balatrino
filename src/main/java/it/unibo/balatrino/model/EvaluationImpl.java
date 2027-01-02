@@ -11,6 +11,7 @@ import java.util.Optional;
  */
 final class EvaluationImpl implements Evaluation {
 
+    private static final int FOUR_OF_A_KIND_MIN = 4;
     private static final int FULL_HOUSE_MIN = 5;
     private static final int TWO_PAIR_MIN = 4;
     private static final int THREE_OF_A_KIND_MIN = 3;
@@ -178,10 +179,38 @@ final class EvaluationImpl implements Evaluation {
         return Optional.empty();
     }
 
+    /**
+     * Method that checks if the hand type played
+     * is four of a kind.
+     * 
+     * @param cardsPlayed are the cards played
+     * @param countRanks is a map that contains the Ranks
+     *     and how many times it appears in the cards played
+     * @return Optional empty if the hand played is not four of a kind
+     *     or a record EvaluationResult if the hand type
+     *     is four of a kind
+     */
+    private Optional<EvaluationResult> fourOfAKind(final List<Card> cardsPlayed, final Map<Rank, Integer> countRanks) {
+        if (cardsPlayed.size() < FOUR_OF_A_KIND_MIN) {
+            return Optional.empty();
+        }
+        for (final var entry : countRanks.entrySet()) {
+            if (entry.getValue() == FOUR_OF_A_KIND_MIN) {
+                final List<Card> fourOfAKindCards = cardsOfRank(cardsPlayed, entry.getKey());
+                return Optional.of(new EvaluationResult(HandType.FOUR_OF_A_KIND, fourOfAKindCards));
+            }
+        }
+        return Optional.empty();
+    }
+
     @Override
     public EvaluationResult evaluate(final List<Card> cardsPlayed) {
         final Map<Rank, Integer> countRanks = countRanks(cardsPlayed);
         Optional<EvaluationResult> result;
+        result = fourOfAKind(cardsPlayed, countRanks);
+        if (result.isPresent()) {
+            return result.get();
+        }
         result = fullHouse(cardsPlayed, countRanks);
         if (result.isPresent()) {
             return result.get();
