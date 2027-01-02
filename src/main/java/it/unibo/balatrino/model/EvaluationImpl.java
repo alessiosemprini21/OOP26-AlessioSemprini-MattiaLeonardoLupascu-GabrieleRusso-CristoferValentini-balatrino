@@ -11,6 +11,7 @@ import java.util.Optional;
  */
 final class EvaluationImpl implements Evaluation {
 
+    private static final int FLUSH_MIN = 5;
     private static final int FOUR_OF_A_KIND_MIN = 4;
     private static final int FULL_HOUSE_MIN = 5;
     private static final int TWO_PAIR_MIN = 4;
@@ -50,6 +51,24 @@ final class EvaluationImpl implements Evaluation {
             }
         }
         return cardsOfRank;
+    }
+
+    /**
+     * Method that checks if all the cards played
+     * have the same suit.
+     * 
+     * @param cardsPlayed are the cards played
+     * @return true if all the cards played have the same suit
+     *     or false if they don't have the same suit
+     */
+    private boolean sameSuit(final List<Card> cardsPlayed) {
+        final Suit cardSuit = cardsPlayed.getFirst().getSuit();
+        for (final Card card : cardsPlayed) {
+            if (cardSuit != card.getSuit()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -203,6 +222,25 @@ final class EvaluationImpl implements Evaluation {
         return Optional.empty();
     }
 
+    /**
+     * Method that checks if the hand type played
+     * is flush.
+     * 
+     * @param cardsPlayed are the cards played
+     * @return Optional empty if the hand played is not flush
+     *     or a record EvaluationResult if the hand type
+     *     is flush
+     */
+    private Optional<EvaluationResult> flush(final List<Card> cardsPlayed) {
+        if (cardsPlayed.size() < FLUSH_MIN) {
+            return Optional.empty();
+        }
+        if (sameSuit(cardsPlayed)) {
+            return Optional.of(new EvaluationResult(HandType.FLUSH, cardsPlayed));
+        }
+        return Optional.empty();
+    }
+
     @Override
     public EvaluationResult evaluate(final List<Card> cardsPlayed) {
         final Map<Rank, Integer> countRanks = countRanks(cardsPlayed);
@@ -212,6 +250,10 @@ final class EvaluationImpl implements Evaluation {
             return result.get();
         }
         result = fullHouse(cardsPlayed, countRanks);
+        if (result.isPresent()) {
+            return result.get();
+        }
+        result = flush(cardsPlayed);
         if (result.isPresent()) {
             return result.get();
         }

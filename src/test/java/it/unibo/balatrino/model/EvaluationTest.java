@@ -179,4 +179,21 @@ final class EvaluationTest {
                         new Card(Rank.ACE, Suit.SPADES), new Card(Rank.ACE, Suit.CLUBS),
                         new Card(Rank.ACE, Suit.DIAMONDS))), Set.copyOf(result.cards()));
     }
+
+    @Test
+    void testFlush() {
+        final List<Card> cards = new ArrayList<>();
+        final int expectedSize = 5;
+        cards.add(new Card(Rank.FIVE, Suit.CLUBS));
+        cards.add(new Card(Rank.FOUR, Suit.CLUBS));
+        cards.add(new Card(Rank.THREE, Suit.CLUBS));
+        cards.add(new Card(Rank.SEVEN, Suit.CLUBS));
+        cards.add(new Card(Rank.ACE, Suit.CLUBS));
+        final EvaluationResult result = play.evaluate(cards);
+        assertEquals(HandType.FLUSH, result.handType());
+        assertEquals(expectedSize, result.cards().size());
+        assertEquals(Set.copyOf(List.of(new Card(Rank.FIVE, Suit.CLUBS), new Card(Rank.FOUR, Suit.CLUBS), 
+                        new Card(Rank.THREE, Suit.CLUBS), new Card(Rank.SEVEN, Suit.CLUBS),
+                        new Card(Rank.ACE, Suit.CLUBS))), Set.copyOf(result.cards()));
+    }
 }
